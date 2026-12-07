@@ -2,9 +2,11 @@ package com.example.muniseg.ui.home
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.*
@@ -17,9 +19,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.muniseg.ui.navigation.AppBottomBar
 import com.example.muniseg.ui.navigation.Pantalla
-import androidx.compose.material.icons.filled.Cloud
-
-
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -32,8 +31,7 @@ fun MenuScreen(
     onAlertasClick: () -> Unit,
     onNotificacionesClick: () -> Unit,
     onIncidenciasApiClick: () -> Unit = {},
-
-    ) {
+) {
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
@@ -53,7 +51,6 @@ fun MenuScreen(
                 onNotificationsClick = onNotificacionesClick,
                 onMenuClick = { /* Ya estás en Menú */ }
             )
-
         }
     ) { innerPadding ->
         Column(
@@ -61,11 +58,11 @@ fun MenuScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
                 .padding(16.dp),
-            verticalArrangement = Arrangement.SpaceBetween
+            verticalArrangement = Arrangement.spacedBy(12.dp) // antes: SpaceBetween
         ) {
-            // Opciones Principales Superior
+            // Opciones principales
             Column(
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 // 1. Mi Perfil
                 MenuItemRow(
@@ -75,8 +72,6 @@ fun MenuScreen(
                     onClick = onProfileClick
                 )
 
-                HorizontalDivider(color = Color.LightGray.copy(alpha = 0.5f))
-
                 // 2. Mis Casos
                 MenuItemRow(
                     icon = Icons.Default.Description,
@@ -85,8 +80,6 @@ fun MenuScreen(
                     onClick = onCasesClick
                 )
 
-                HorizontalDivider(color = Color.LightGray.copy(alpha = 0.5f))
-
                 // 3. Incidencias desde nuestra API de Xano
                 MenuItemRow(
                     icon = Icons.Default.Cloud,
@@ -94,12 +87,9 @@ fun MenuScreen(
                     subtitle = "Consulta los reportes guardados en Xano",
                     onClick = onIncidenciasApiClick
                 )
-
-                HorizontalDivider(color = Color.LightGray.copy(alpha = 0.5f))
-
             }
 
-            // Opción de Cerrar Sesión en la parte inferior
+            // Cerrar sesión
             Button(
                 onClick = onLogoutClick,
                 colors = ButtonDefaults.buttonColors(
@@ -132,41 +122,49 @@ private fun MenuItemRow(
     subtitle: String,
     onClick: () -> Unit
 ) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable { onClick() }
-            .padding(vertical = 12.dp, horizontal = 8.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = title,
-            tint = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.size(28.dp)
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant
         )
-
-        Spacer(modifier = Modifier.width(16.dp))
-
-        Column(
-            modifier = Modifier.weight(1f)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable { onClick() }
+                .padding(16.dp), // si aún se ve vacío, prueba con vertical = 20.dp
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold
+            Icon(
+                imageVector = icon,
+                contentDescription = title,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(28.dp)
             )
-            Text(
-                text = subtitle,
-                style = MaterialTheme.typography.bodySmall,
-                color = Color.Gray
+
+            Spacer(modifier = Modifier.width(16.dp))
+
+            Column(
+                modifier = Modifier.weight(1f)
+            ) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color.Gray
+                )
+            }
+
+            Icon(
+                imageVector = Icons.Default.ChevronRight,
+                contentDescription = "Ir",
+                tint = Color.Gray
             )
         }
-
-        Icon(
-            imageVector = Icons.Default.ChevronRight,
-            contentDescription = "Ir",
-            tint = Color.Gray
-        )
     }
 }
